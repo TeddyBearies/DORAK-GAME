@@ -57,10 +57,12 @@ flowchart LR
 
 ## Repository Contents
 
-- [`deliverables/`](deliverables/) — Final submission PDF ([`Dorak_Final_Portfolio.pdf`](deliverables/Dorak_Final_Portfolio.pdf)) and standalone Gantt chart ([`Dorak_Gantt_Chart.pdf`](deliverables/Dorak_Gantt_Chart.pdf)).
-- [`portfolio/`](portfolio/) — Complete editable LaTeX source (`main.tex`, `chapters/`, `references.bib`, `gantt.tex`, `work-packages.tex`).
-- [`docs/`](docs/) — Clean [`product-scope.md`](docs/product-scope.md) and [`architecture-overview.md`](docs/architecture-overview.md).
-- [`assets/`](assets/) — Approved gold pixel logo, Go Fish visual concept, and Gantt chart graphic.
+| Folder | Contents |
+| :--- | :--- |
+| [`deliverables/`](deliverables/) | [Final Portfolio PDF](deliverables/Dorak_Final_Portfolio.pdf) and [Gantt Chart PDF](deliverables/Dorak_Gantt_Chart.pdf) |
+| [`portfolio/`](portfolio/) | Editable LaTeX source (`main.tex`, chapters, bibliography, and Gantt chart) |
+| [`docs/`](docs/) | [Product Scope](docs/product-scope.md) and [Architecture Overview](docs/architecture-overview.md) |
+| [`assets/`](assets/) | Dorak pixel logo, Go Fish concept art, and Gantt chart graphic |
 
 ### Building the PDF from Source
 
