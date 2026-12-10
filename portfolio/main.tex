@@ -1,0 +1,97 @@
+\documentclass[12pt,a4paper,oneside]{report}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.54cm]{geometry}
+\usepackage{mathptmx,setspace,titlesec,fancyhdr}\onehalfspacing
+\usepackage{booktabs,tabularx,array,caption}
+\usepackage[dvipsnames,table]{xcolor}
+\usepackage{pgfgantt,graphicx,pdflscape}
+\usepackage{enumitem}
+\usepackage{cite}
+\usepackage{url}
+\urlstyle{same}
+\usepackage[hidelinks]{hyperref}
+
+\widowpenalty=10000
+\clubpenalty=10000
+\brokenpenalty=10000
+
+\input{metadata}
+
+\definecolor{navy}{HTML}{1C2B39}
+\definecolor{accent}{HTML}{B14A24}
+\definecolor{ph}{HTML}{5C6470}
+
+\titleformat{\chapter}[block]{\huge\bfseries\color{navy}\raggedright}{\thechapter}{0.6em}{}
+\titlespacing*{\chapter}{0pt}{-20pt}{16pt}
+\titleformat{\section}{\Large\bfseries\color{navy}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{navy}}{\thesubsection}{0.6em}{}
+
+\pagestyle{fancy}\fancyhf{}
+\rhead{\footnotesize\color{ph}\modulecode\ \moduletitle\ $\cdot$ \studentid}
+\cfoot{\thepage}\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\cfoot{\thepage}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\headheight}{15pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\parskip}{6pt}
+\setlength{\parindent}{0pt}
+\setlist{nosep,leftmargin=1.5em}
+\renewcommand{\arraystretch}{1.2}
+\renewcommand{\bibname}{References}
+
+\begin{document}
+\hypersetup{pageanchor=false}
+
+\begin{titlepage}
+\centering
+\vspace*{1.6cm}
+{\large\color{ph}School of Computing\par}
+{\large\bfseries\color{navy}\modulecode: \moduletitle\par}
+\vspace{1.5cm}
+{\Large\color{accent}Project Discovery Portfolio\par}
+\vspace{0.6cm}
+{\Huge\bfseries\color{navy}Dorak\par}
+\vspace{0.4cm}
+{\LARGE An Egyptian Social Gaming App\\for University Friends\par}
+\vspace{1.6cm}
+{\large\textbf{\studentfullname}\par}
+{\large Student ID: \studentid\par}
+\vspace{0.5cm}
+{\normalsize Supervisor: \supervisorname\quad |\quad Module Leader: \lecturername\par}
+\vspace{0.4cm}
+{\normalsize\documentdate\par}
+\vfill
+\begin{minipage}{0.88\textwidth}
+\small
+\textbf{Ethics status:} \ethicsnumber.\\[3pt]
+\textbf{GitHub repository:} \url{\githuburl}.
+\end{minipage}
+\end{titlepage}
+
+\hypersetup{pageanchor=true}
+\pagenumbering{roman}
+\input{chapters/00-declarations}
+
+\clearpage
+\tableofcontents
+\clearpage
+
+\pagenumbering{arabic}
+\input{chapters/01-proposal}
+\input{chapters/02-literature-review}
+\input{chapters/03-methodology}
+\input{chapters/04-ai-declaration}
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{References}
+\begingroup
+\small\singlespacing\raggedright
+\bibliographystyle{ieeetr}
+\bibliography{references}
+\endgroup
+
+\appendix
+\input{chapters/appendices}
+
+\end{document}

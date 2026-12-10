@@ -1,0 +1,54 @@
+\chapter{Project Plan (Gantt Chart)}\label{app:gantt}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{\input{gantt}}
+\caption{Dorak project Gantt chart: planned work packages, tasks, and milestones over 24 relative weeks.}
+\label{fig:gantt}
+\end{figure}
+
+\noindent\footnotesize\textit{Notes:} Institutional IRB approval was secured on 16 November 2026 (Appendix~\ref{app:ethics}), clearing the planned WP1 ethics gate ahead of any participant recruitment. Implementation and device testing overlap in Weeks~15--17, and the planned friend-group user study (Weeks~17--20) overlaps with final dissertation writing in Weeks~19--24. The two remaining games and exact rule variants will be frozen in WP2.
+
+\clearpage
+\chapter{Version Control and GitHub Evidence}\label{app:github}
+
+All project documentation, product scope specifications, technical architecture notes, LaTeX portfolio source files, and compiled submission PDFs are version-controlled on GitHub:
+
+\begin{itemize}
+\item \textbf{Repository URL:} \url{\githuburl}
+\item \textbf{Account:} \texttt{TeddyBearies} (Hassan Ahmed Rasmy, Student ID: \studentid)
+\item \textbf{Main directories:} \texttt{docs/} (product scope and modular Unity architecture overview), \texttt{portfolio/} (editable KH6002CMD LaTeX source, IEEE bibliography, and 24-week Gantt chart), and \texttt{deliverables/} (compiled final portfolio PDF and standalone Gantt chart PDF).
+\end{itemize}
+
+\begin{table}[htbp]
+\centering\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{>{\ttfamily\raggedright\arraybackslash}p{1.8cm} >{\raggedright\arraybackslash}p{2.4cm} >{\raggedright\arraybackslash}X}
+\toprule
+\normalfont\textbf{Commit} & \textbf{Date} & \textbf{Summary} \\
+\midrule
+b6f5f08 & 10 Dec 2026 & \texttt{init:} set up \texttt{DORAK-GAME} repository, project README, and \texttt{.gitignore}. \\
+fbf9f52 & 10 Dec 2026 & \texttt{docs:} add Dorak product scope and modular Unity architecture overview. \\
+H3\_PLACEHOLDER & 10 Dec 2026 & \texttt{portfolio:} add KH6002CMD LaTeX source, 24-week Gantt chart, and IEEE bibliography (11 files). \\
+\bottomrule
+\end{tabularx}
+\caption{Selected GitHub commit history on \texttt{TeddyBearies/DORAK-GAME} (\texttt{main} branch).}
+\label{tab:github-commits}
+\end{table}
+
+\clearpage
+\chapter{Research Ethics (IRB) Approval Record}\label{app:ethics}
+
+Formal ethical approval for this project was granted by the Institutional Review Board / Research Ethics Committee on \textbf{16 November 2026}. Figure~\ref{fig:irb} records the official approval notification email retained for project governance.
+
+\IfFileExists{assets/irb-approval.png}{%
+\begin{figure}[htbp]
+\centering
+\fbox{\includegraphics[width=0.92\textwidth]{assets/irb-approval.png}}
+\caption{Official Research Ethics / IRB Committee approval email received 16 November 2026.}
+\label{fig:irb}
+\end{figure}
+}{%
+\noindent\textit{[IRB approval email screenshot is embedded in the compiled portfolio PDF in \texttt{deliverables/Dorak\_Final\_Portfolio.pdf}.]}
+}
