@@ -1,0 +1,109 @@
+\clearpage
+\chapter{Screen Flow and Game Rules}\label{app:design}
+\usetikzlibrary{arrows.meta,shapes.geometric,positioning}
+\tikzset{
+  flowstep/.style={draw=navy,fill=navy!5,rounded corners=3pt,text width=3.2cm,minimum height=9mm,align=center,font=\small},
+  flowdecision/.style={flowstep,draw=accent,fill=accent!7,font=\small\bfseries},
+  flowarrow/.style={-{Latex[length=2.2mm]},draw=navy,thick},
+  flowlabel/.style={font=\footnotesize,fill=white,inner sep=2pt,text=navy}
+}
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1.32cm]
+\node[flowstep] (cabinet) at (-4.35,0) {Cabinet\\Choose a game};
+\node[flowstep] (invite) at (0,0) {Chat invite\\Open link or enter code};
+\node[flowdecision] (valid) at (4,0) {Invite valid?};
+\node[flowstep] (invalid) at (4,-1.55) {Invite error\\Ask for a new link};
+\node[flowstep] (party) at (0,-1.55) {Join or resume\\the same party};
+\node[flowdecision] (fits) at (0,-3.1) {Party size fits game?};
+\node[flowstep] (wrongsize) at (4,-3.1) {Show size limit\\Pick another game};
+\node[flowstep] (lobby) at (0,-4.65) {Lobby\\Leader sets seat fill};
+\node[flowstep] (match) at (0,-6.2) {Match\\Play the game};
+\node[flowstep] (results) at (0,-7.75) {Results\\Keep the same party};
+\draw[flowarrow] (cabinet) -- (invite);
+\draw[flowarrow] (invite) -- (valid);
+\draw[flowarrow] (valid) -- node[flowlabel,right]{No} (invalid);
+\draw[flowarrow] (valid.south west) -- node[flowlabel,above,sloped]{Yes} (party.north east);
+\draw[flowarrow] (party) -- (fits);
+\draw[flowarrow] (fits) -- node[flowlabel,above]{No} (wrongsize);
+\draw[flowarrow] (fits) -- node[flowlabel,right]{Yes} (lobby);
+\draw[flowarrow] (lobby) -- (match);
+\draw[flowarrow] (match) -- (results);
+\draw[flowarrow] (results.west) -| node[flowlabel,near end,left]{Switch game} (cabinet.south);
+\end{tikzpicture}
+\caption{Dorak screen flow from game choice and invite through to results. Returning to the party keeps the same group together.}
+\label{fig:screen-flow}
+\end{figure}
+
+\clearpage
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1.32cm]
+\node[flowstep] (deal) at (0,0) {Deal and bid\\Predict tricks won};
+\node[flowstep] (play) at (0,-1.5) {Take a turn\\Choose a card};
+\node[flowdecision] (legal) at (0,-3) {Legal play?};
+\node[flowstep] (invalid) at (4,-3) {Reject the move\\Keep the same turn};
+\node[flowdecision] (complete) at (0,-4.5) {Trick complete?};
+\node[flowstep] (next) at (-4,-4.5) {Next player acts};
+\node[flowstep] (resolve) at (0,-6) {Resolve the trick\\Winner leads next};
+\node[flowdecision] (left) at (0,-7.5) {Cards remaining?};
+\node[flowstep] (score) at (0,-9) {Score against bids\\Show round results};
+\draw[flowarrow] (deal) -- (play);
+\draw[flowarrow] (play) -- (legal);
+\draw[flowarrow] (legal) -- node[flowlabel,above]{No} (invalid);
+\draw[flowarrow] (invalid.north) |- (play.east);
+\draw[flowarrow] (legal) -- node[flowlabel,right]{Yes} (complete);
+\draw[flowarrow] (complete) -- node[flowlabel,above]{No} (next);
+\draw[flowarrow] (next.north) |- (play.west);
+\draw[flowarrow] (complete) -- node[flowlabel,right]{Yes} (resolve);
+\draw[flowarrow] (resolve) -- (left);
+\draw[flowarrow] (left.east) -- node[flowlabel,above]{Yes} (4,-7.5) -- (6,-7.5) |- (5.7,-0.8) -| (play.north east);
+\draw[flowarrow] (left) -- node[flowlabel,right]{No} (score);
+\end{tikzpicture}
+\caption{Proposed Estimation flow. Players make a bid, repeat legal turns and tricks, then score against their bids.}
+\label{fig:estimation-flow}
+\end{figure}
+
+\clearpage
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1.32cm]
+\node[flowstep] (deal) at (0,0) {Deal cards\\Set aside the pond};
+\node[flowstep] (ask) at (0,-1.5) {Ask another player\\for a rank you hold};
+\node[flowdecision] (has) at (0,-3) {Do they have the rank?};
+\node[flowstep] (take) at (-3.9,-4.5) {Take all cards\\of that rank};
+\node[flowstep] (draw) at (3.9,-4.5) {Draw a card if available};
+\node[flowstep] (set) at (0,-6) {Lay down any set\\of four cards};
+\node[flowdecision] (done) at (0,-7.5) {All sets complete?};
+\node[flowstep] (score) at (0,-9) {Count sets\\Show the winner};
+\node[flowstep] (next) at (-3.9,-7.5) {Keep or pass\\under the game rules};
+\draw[flowarrow] (deal) -- (ask);
+\draw[flowarrow] (ask) -- (has);
+\draw[flowarrow] (has) -| node[flowlabel,near start,above]{Yes} (take);
+\draw[flowarrow] (has) -| node[flowlabel,near start,above]{No} (draw);
+\draw[flowarrow] (take.south) |- (set.west);
+\draw[flowarrow] (draw.south) |- (set.east);
+\draw[flowarrow] (set) -- (done);
+\draw[flowarrow] (done) -- node[flowlabel,right]{Yes} (score);
+\draw[flowarrow] (done) -- node[flowlabel,above]{No} (next);
+\draw[flowarrow] (next.west) -- (-6,-7.5) |- (ask.west);
+\end{tikzpicture}
+\caption{Proposed Go Fish flow. Each turn starts with a request, followed by a transfer or draw and a check for complete sets.}
+\label{fig:go-fish-flow}
+\end{figure}
+
+\clearpage
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[flowstep,text width=10cm] (client) at (0,0) {\textbf{Unity app on iOS and Android}\\Arabic/English screens, invite links and room codes\\Displays public match state and the player's own hand};
+\node[flowstep,text width=10cm] (backend) at (0,-3.3) {\textbf{Backend, with Nakama as the first candidate}\\Checks invites, capacity and membership. Keeps the party across games.\\Validates each turn and sends each phone only its own private hand.};
+\node[flowstep,text width=10cm] (store) at (0,-6.6) {\textbf{Persistent data store}\\Accounts, group membership, chats and access-controlled study events};
+\draw[flowarrow] ([xshift=-6mm]client.south) -- node[flowlabel,left]{Invite requests and moves} ([xshift=-6mm]backend.north);
+\draw[flowarrow] ([xshift=6mm]backend.north) -- node[flowlabel,right]{Party state and filtered updates} ([xshift=6mm]client.south);
+\draw[flowarrow] (backend) -- node[flowlabel,right]{Read and write records} (store);
+\end{tikzpicture}
+\caption{Proposed Dorak system architecture. The backend owns party and match state and filters private cards before sending updates.}
+\label{fig:system-architecture}
+\end{figure}

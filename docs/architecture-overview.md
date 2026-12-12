@@ -6,7 +6,7 @@
 - **Backend & Networking:** Provider choice, network authority model, supported OS matrix, and performance budgets will be benchmarked and frozen during WP2.
 
 ## Modular Layer Separation
-To keep game-specific rules easy to test and extend across four titles, the planned Unity client separates four layers:
+To keep the two essential games easy to test and leave room for optional titles, the planned Unity client separates four layers:
 
 1. **Presentation & Localisation Layer:** Screen navigation, Arabic/English string tables, RTL layout handling, and mixed Arabic/Latin text rendering (e.g., Arabic UI alongside English usernames or room codes).
 2. **Accounts & Persistent Chat Layer:** Player identity, persistent group chats, and invite card triggers.
